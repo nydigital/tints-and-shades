@@ -104,7 +104,7 @@ If you’d like to contribute, comment on an [open issue](https://github.com/ede
 
 The Tint & Shade Generator exposes its color engine as a standalone API. It generates tints and shades, derives related palettes, and performs common color normalization and conversion.
 
-It can be used independently in your projects.
+It can also be used independently in your projects.
 
 ### Usage and examples
 
@@ -143,6 +143,6 @@ We also utilize these amazing open-source projects:
 
 - Typography: [Work Sans](https://weiweihuanghuang.github.io/Work-Sans/) by Wei Huang
 - Iconography: [Tabler Icons](https://tabler.io/icons)
-- Colors: [#000000](https://maketintsandshades.com/#colors=000000), [#1a1a1a](https://maketintsandshades.com/#colors=1a1a1a), [#e6e6e6](https://maketintsandshades.com/#colors=e6e6e6), [#ffffff](https://maketintsandshades.com/#colors=ffffff), [#e96443](https://maketintsandshades.com/#colors=e96443), and [#ca228e](https://maketintsandshades.com/#colors=ca228e)
+- Colors: [#000000](/farbe3/#colors=000000), [#1a1a1a](/farbe3/#colors=1a1a1a), [#e6e6e6](/farbe3/#colors=e6e6e6), [#ffffff](/farbe3/#colors=ffffff), [#e96443](/farbe3/#colors=e96443), and [#ca228e](/farbe3/#colors=ca228e)
 
 Prefer Google’s color logic? Try the [Material Design Palette Generator](https://materialpalettes.com).

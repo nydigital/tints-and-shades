@@ -294,10 +294,3 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Clipboard init failed", error);
   }
 });
-
-document.addEventListener("click", (event) => {
-  if (event.target.id === "make") {
-    if (!document.getElementById("carbonads")) return;
-    if (typeof _carbonads !== "undefined") _carbonads.refresh();
-  }
-});
