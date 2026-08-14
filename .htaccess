@@ -1,0 +1,31 @@
+# Cache-Verhalten fuer farbe.nydigital.de/farbe3
+#
+# Ohne Cache-Control raten Browser die Haltbarkeit (RFC 9111, heuristic freshness):
+# rund 10 % des Alters der Datei. Bei einer zwei Jahre alten index.html sind das
+# ~73 Tage, in denen der Browser gar nicht erst beim Server nachfragt. Nach einem
+# Deployment sehen wiederkehrende Besucher dann wochenlang die alte Seite.
+#
+# Diese Datei liegt in public/ und wird bei jedem Build nach dist/ kopiert.
+
+<IfModule mod_headers.c>
+
+  # HTML: darf zwischengespeichert werden, muss aber vor jeder Nutzung
+  # beim Server rueckfragen. Kostet einen 304er, haelt die Seite aktuell.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # Astro-Bundles tragen einen Inhalts-Hash im Dateinamen
+  # (z. B. BaseLayout.mr_Pe2r0.css). Aendert sich der Inhalt, aendert sich
+  # der Name — diese Dateien duerfen dauerhaft im Cache bleiben.
+  <FilesMatch "\.[A-Za-z0-9_-]{8}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Schriften aendern sich selten, tragen aber keinen Hash im Namen.
+  # Darum 30 Tage statt unbegrenzt.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+</IfModule>
